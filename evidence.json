@@ -1,0 +1,74 @@
+{
+  "network": "Studionet",
+  "chainId": 61999,
+  "address": "0xCFefb261782b85C702cF3aC7B304363d1e5Cc856",
+  "sourceSha256": "0986fef04d6a4ad28ab3f81b2cb9ed16193d0ae8febe46988bb5bb662a5d65a4",
+  "transactions": [
+    {
+      "hash": "0xe748c408b75d8324ef9e1d79af8834296e138e89333b83dd9316363c0d72f9fd",
+      "sender": "0x889867a9889C5574af2C769A1Fa089Af5B4fA816",
+      "status": "FINALIZED",
+      "result": "FINISHED_WITH_RETURN",
+      "created": "2026-12-27T19:10:03.227915+00:00"
+    },
+    {
+      "hash": "0x185a1b9178c087fad56d48fb05bdbf0eb2168dfb21e7dfbb549b3af7dc947a73",
+      "sender": "0x889867a9889C5574af2C769A1Fa089Af5B4fA816",
+      "status": "FINALIZED",
+      "result": "FINISHED_WITH_RETURN",
+      "created": "2026-12-27T19:10:36.687987+00:00"
+    },
+    {
+      "hash": "0x45a7fa7f8a72c219ea12a32154f392dcb73876b3fa129e1ed5e441006430d0bf",
+      "sender": "0x889867a9889C5574af2C769A1Fa089Af5B4fA816",
+      "status": "FINALIZED",
+      "result": "FINISHED_WITH_RETURN",
+      "created": "2026-12-27T19:10:56.660685+00:00"
+    },
+    {
+      "hash": "0x3964beaf4990062af95a5ac401875993f312afbcf1e1930f79a366c04e130aee",
+      "sender": "0x889867a9889C5574af2C769A1Fa089Af5B4fA816",
+      "status": "FINALIZED",
+      "result": "FINISHED_WITH_RETURN",
+      "created": "2026-12-27T19:11:09.586614+00:00"
+    }
+  ],
+  "readback": {
+    "key": "0x889867a9889c5574af2c769a1fa089af5b4fa816",
+    "state": {
+      "stage": 3,
+      "used": [
+        0,
+        1,
+        2
+      ],
+      "log": [
+        [
+          0,
+          "wire hook",
+          "Slip the wire hook down the slot, snag the ring of the key and lift it edgewise.",
+          "PASS"
+        ],
+        [
+          1,
+          "wax plug",
+          "Knead the wax plug into the hole and hold it firmly in place with my palm for ten minutes.",
+          "PASS"
+        ],
+        [
+          2,
+          "pocket mirror",
+          "Tilt the mirror repeatedly to flash reflected sunlight at the bridge of the rescue boat.",
+          "PASS"
+        ]
+      ],
+      "status": "rescued"
+    }
+  },
+  "browserWrite": {
+    "hash": "0x36a9051c90051e656552f6ddf8f033ea0cefda2cd1ef118bb4433caca8d0da40",
+    "status": "ACCEPTED",
+    "result": "FINISHED_WITH_RETURN",
+    "sender": "0xb0D351e2388ccA6937632D95D93b3c147eFFAE67"
+  }
+}

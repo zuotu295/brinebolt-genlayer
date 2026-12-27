@@ -1,0 +1,106 @@
+import { createAccount, createClient, generatePrivateKey, isSuccessful } from 'genlayer-js'
+import { studionet } from 'genlayer-js/chains'
+
+const el = id => document.getElementById(id)
+const address = '0xCFefb261782b85C702cF3aC7B304363d1e5Cc856'
+el('address').value = address
+el('address').readOnly = true
+const slot = 'test:' + address
+const secret = sessionStorage.getItem(slot) || generatePrivateKey()
+sessionStorage.setItem(slot, secret)
+const account = createAccount(secret)
+const me = account.address.toLowerCase()
+const client = createClient({ chain: studionet, account })
+el('wallet').textContent = 'Your test address · ' + me
+let busy = false
+const status = message => el('status').textContent = message
+function bind(id, action) {
+  el(id).onclick = async () => {
+    if (busy) return
+    busy = true
+    document.querySelector('main').inert = true
+    try { await action() }
+    catch (error) { status(error.message.slice(0, 350) + (pending() ? ' · Use Resume to check the existing transaction.' : '')) }
+    finally { busy = false; document.querySelector('main').inert = false }
+  }
+}
+function line(text) {
+  const node = document.createElement('article')
+  node.textContent = text
+  el('log').append(node)
+}
+function field(id) {
+  const text = el(id).value.trim()
+  if (text.length < 6) throw Error('Please enter at least six characters.')
+  return text
+}
+async function load(key) {
+  if (!/^0x[0-9a-f]{40}$/i.test(key)) throw Error('Enter a valid page address.')
+  status('Reading accepted state…')
+  const result = await client.readContract({ address, functionName:'inspect_record', args:[key.toLowerCase()], stateStatus:'accepted' })
+  render(JSON.parse(result), key)
+  status('State loaded · ' + key)
+}
+const pending = () => JSON.parse(sessionStorage.getItem(slot + ':pending'))
+async function settle() {
+  const {hash, key} = pending()
+  status('Waiting for validators · ' + hash)
+  const receipt = await client.waitForTransactionReceipt({hash, waitUntil:'decided', interval:3000, retries:100})
+  if (!isSuccessful(receipt)) {
+    sessionStorage.removeItem(slot + ':pending')
+    throw Error('Execution failed · ' + hash)
+  }
+  await load(key)
+  sessionStorage.removeItem(slot + ':pending')
+  el('load').textContent = 'Load my record'
+  status('Accepted · ' + hash + ' · May still be appealed')
+}
+async function write(functionName, args, key = me) {
+  if (pending()) return settle()
+  if (!confirm('Write this public test record to Studionet? Never enter personal data.')) return
+  status('Estimating Studionet fees…')
+  const fees = await client.estimateTransactionFees({leaderTimeunitsAllocation:180n, validatorTimeunitsAllocation:180n})
+  status('Broadcasting…')
+  const hash = await client.writeContract({address, functionName, args, fees})
+  sessionStorage.setItem(slot + ':pending', JSON.stringify({hash, key}))
+  el('load').textContent = 'Resume'
+  await settle()
+}
+bind('load', () => pending() ? settle() : load(me))
+if (pending()) el('load').textContent = 'Resume'
+const tools = ['Wire hook','Wax plug','Pocket mirror','Cotton scarf','Steel spoon']
+const goals = ['Lift a brass key through a narrow floor grate without moving the grate.',
+ 'Block a thumb-sized hull leak for ten minutes against inward water pressure.',
+ 'Signal a rescue boat 500 metres away at noon in clear sunlight.']
+let run, selected
+function render(data) {
+  run = {stage:0, used:[], log:[], status:'afloat', ...data}
+  selected = tools.findIndex((_, i) => !run.used.includes(i))
+  const over = run.status !== 'afloat'
+  el('stage').textContent = '0' + Math.min(3,run.stage + 1) + ' / 03'
+  el('headline').textContent = over ? run.status : ['Below deck','Hull breach','Last light'][run.stage]
+  el('goal').textContent = over ? 'Crossing complete. Your log is below.' : goals[run.stage]
+  el('kit').replaceChildren()
+  tools.forEach((tool,i) => {
+    const b = document.createElement('button')
+    b.textContent = tool
+    b.disabled = over || run.used.includes(i)
+    b.classList.toggle('on',i === selected && !over)
+    b.onclick = () => {
+      el('kit').querySelector('.on')?.classList.remove('on')
+      b.classList.add('on')
+      selected = i
+    }
+    el('kit').append(b)
+  })
+  el('text').value = ''
+  el('send').textContent = over ? 'Start another crossing' : 'Take a turn ↗'
+  el('log').replaceChildren()
+  for (const [,tool,action,label] of run.log) line(label + ' · ' + tool + ' — ' + action)
+}
+bind('send', () => run.status === 'afloat'
+  ? write('attempt',[run.log.length, selected, field('text')])
+  : write('restart',[run.log.length]))
+render({})
+if (!pending() && sessionStorage.getItem(slot + ':played')) el('load').click()
+sessionStorage.setItem(slot + ':played','1')
