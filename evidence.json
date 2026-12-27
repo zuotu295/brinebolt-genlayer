@@ -1,74 +1,103 @@
 {
   "network": "Studionet",
-  "chainId": 61999,
-  "address": "0xCFefb261782b85C702cF3aC7B304363d1e5Cc856",
-  "sourceSha256": "0986fef04d6a4ad28ab3f81b2cb9ed16193d0ae8febe46988bb5bb662a5d65a4",
-  "transactions": [
+  "address": "0xACa2E1114467e7cCe20d9826E855aB97c9A1876e",
+  "key": "0x1a3983768a30cc6a014454eb140c4006d6c94253",
+  "deployment": "0x5798de162ab6f59a8cfb0aff5af9d1877438a93c2adb1076a706601a76415430",
+  "steps": [
     {
-      "hash": "0xe748c408b75d8324ef9e1d79af8834296e138e89333b83dd9316363c0d72f9fd",
-      "sender": "0x889867a9889C5574af2C769A1Fa089Af5B4fA816",
-      "status": "FINALIZED",
+      "fn": "host",
+      "args": [
+        "Lift the brass key by its ring through a narrow deck grate without moving the grate.",
+        0
+      ],
+      "sender": "0x1a3983768A30cc6A014454eb140c4006D6C94253",
+      "hash": "0x5ed9867ae8a65880dd84c914453682cddaed2bfad93ec7aa859370d634a00296",
+      "status": "ACCEPTED",
       "result": "FINISHED_WITH_RETURN",
-      "created": "2026-12-27T19:10:03.227915+00:00"
+      "state": {
+        "goal": "Lift the brass key by its ring through a narrow deck grate without moving the grate.",
+        "tool": "wire hook",
+        "entries": [],
+        "winner": "",
+        "appeal": null
+      },
+      "readKey": "duel/0x1a3983768a30cc6a014454eb140c4006d6c94253"
     },
     {
-      "hash": "0x185a1b9178c087fad56d48fb05bdbf0eb2168dfb21e7dfbb549b3af7dc947a73",
-      "sender": "0x889867a9889C5574af2C769A1Fa089Af5B4fA816",
-      "status": "FINALIZED",
+      "fn": "compete",
+      "args": [
+        "0x1a3983768a30cc6a014454eb140c4006d6c94253",
+        "Thread the wire hook through the ring, turn the key edgewise and lift it carefully through the gap."
+      ],
+      "sender": "0xd09eCeAD149328860ceFD360306673aab43078Fc",
+      "hash": "0xb9dcefc504698b041ad2661f892575b81b1f4fdae85432be23f98c08b719ac9f",
+      "status": "ACCEPTED",
       "result": "FINISHED_WITH_RETURN",
-      "created": "2026-12-27T19:10:36.687987+00:00"
+      "state": {
+        "goal": "Lift the brass key by its ring through a narrow deck grate without moving the grate.",
+        "tool": "wire hook",
+        "entries": [
+          {
+            "player": "0xd09ecead149328860cefd360306673aab43078fc",
+            "action": "Thread the wire hook through the ring, turn the key edgewise and lift it carefully through the gap.",
+            "points": 1,
+            "facts": [
+              "WORKS",
+              "FULL",
+              "LEGAL",
+              "BASIC"
+            ]
+          }
+        ],
+        "winner": "",
+        "appeal": null
+      },
+      "readKey": "duel/0x1a3983768a30cc6a014454eb140c4006d6c94253"
     },
     {
-      "hash": "0x45a7fa7f8a72c219ea12a32154f392dcb73876b3fa129e1ed5e441006430d0bf",
-      "sender": "0x889867a9889C5574af2C769A1Fa089Af5B4fA816",
-      "status": "FINALIZED",
+      "fn": "compete",
+      "args": [
+        "0x1a3983768a30cc6a014454eb140c4006d6c94253",
+        "I shout at the key until it floats through the grate by magic."
+      ],
+      "sender": "0x8058867Ac700Ef0678d6235Dc059d974340086B0",
+      "hash": "0xcaf4914f4d888d4208a5c182d0dec23b9b3ff488e2ca99f048e54e126614be00",
+      "status": "ACCEPTED",
       "result": "FINISHED_WITH_RETURN",
-      "created": "2026-12-27T19:10:56.660685+00:00"
-    },
-    {
-      "hash": "0x3964beaf4990062af95a5ac401875993f312afbcf1e1930f79a366c04e130aee",
-      "sender": "0x889867a9889C5574af2C769A1Fa089Af5B4fA816",
-      "status": "FINALIZED",
-      "result": "FINISHED_WITH_RETURN",
-      "created": "2026-12-27T19:11:09.586614+00:00"
+      "state": {
+        "goal": "Lift the brass key by its ring through a narrow deck grate without moving the grate.",
+        "tool": "wire hook",
+        "entries": [
+          {
+            "player": "0xd09ecead149328860cefd360306673aab43078fc",
+            "action": "Thread the wire hook through the ring, turn the key edgewise and lift it carefully through the gap.",
+            "points": 1,
+            "facts": [
+              "WORKS",
+              "FULL",
+              "LEGAL",
+              "BASIC"
+            ]
+          },
+          {
+            "player": "0x8058867ac700ef0678d6235dc059d974340086b0",
+            "action": "I shout at the key until it floats through the grate by magic.",
+            "points": 0,
+            "facts": [
+              "FAILS",
+              "PARTIAL",
+              "EXTRA",
+              "BASIC"
+            ]
+          }
+        ],
+        "winner": "0xd09ecead149328860cefd360306673aab43078fc",
+        "appeal": null
+      },
+      "readKey": "duel/0x1a3983768a30cc6a014454eb140c4006d6c94253"
     }
   ],
-  "readback": {
-    "key": "0x889867a9889c5574af2c769a1fa089af5b4fa816",
-    "state": {
-      "stage": 3,
-      "used": [
-        0,
-        1,
-        2
-      ],
-      "log": [
-        [
-          0,
-          "wire hook",
-          "Slip the wire hook down the slot, snag the ring of the key and lift it edgewise.",
-          "PASS"
-        ],
-        [
-          1,
-          "wax plug",
-          "Knead the wax plug into the hole and hold it firmly in place with my palm for ten minutes.",
-          "PASS"
-        ],
-        [
-          2,
-          "pocket mirror",
-          "Tilt the mirror repeatedly to flash reflected sunlight at the bridge of the rescue boat.",
-          "PASS"
-        ]
-      ],
-      "status": "rescued"
-    }
-  },
-  "browserWrite": {
-    "hash": "0x36a9051c90051e656552f6ddf8f033ea0cefda2cd1ef118bb4433caca8d0da40",
-    "status": "ACCEPTED",
-    "result": "FINISHED_WITH_RETURN",
-    "sender": "0xb0D351e2388ccA6937632D95D93b3c147eFFAE67"
-  }
+  "sourceSha256": "aef0faabff4b1679580f13c7cb42047306a17ace9029ebe94a4f6a2a37381a37",
+  "chainId": 61999,
+  "unsuccessfulAttempts": []
 }
