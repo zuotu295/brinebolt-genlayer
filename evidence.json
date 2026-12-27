@@ -12,7 +12,7 @@
       ],
       "sender": "0x1a3983768A30cc6A014454eb140c4006D6C94253",
       "hash": "0x5ed9867ae8a65880dd84c914453682cddaed2bfad93ec7aa859370d634a00296",
-      "status": "ACCEPTED",
+      "status": "FINALIZED",
       "result": "FINISHED_WITH_RETURN",
       "state": {
         "goal": "Lift the brass key by its ring through a narrow deck grate without moving the grate.",
@@ -31,7 +31,7 @@
       ],
       "sender": "0xd09eCeAD149328860ceFD360306673aab43078Fc",
       "hash": "0xb9dcefc504698b041ad2661f892575b81b1f4fdae85432be23f98c08b719ac9f",
-      "status": "ACCEPTED",
+      "status": "FINALIZED",
       "result": "FINISHED_WITH_RETURN",
       "state": {
         "goal": "Lift the brass key by its ring through a narrow deck grate without moving the grate.",
@@ -62,7 +62,7 @@
       ],
       "sender": "0x8058867Ac700Ef0678d6235Dc059d974340086B0",
       "hash": "0xcaf4914f4d888d4208a5c182d0dec23b9b3ff488e2ca99f048e54e126614be00",
-      "status": "ACCEPTED",
+      "status": "FINALIZED",
       "result": "FINISHED_WITH_RETURN",
       "state": {
         "goal": "Lift the brass key by its ring through a narrow deck grate without moving the grate.",
@@ -95,9 +95,107 @@
         "appeal": null
       },
       "readKey": "duel/0x1a3983768a30cc6a014454eb140c4006d6c94253"
+    },
+    {
+      "fn": "challenge",
+      "args": [
+        "0x1a3983768a30cc6a014454eb140c4006d6c94253",
+        "I think the hook might be too slippery, but I have no evidence."
+      ],
+      "sender": "0x8058867Ac700Ef0678d6235Dc059d974340086B0",
+      "hash": "0x690960975947da057d635d74b46c88f35ef987f320daa217725a43af68b8fe5d",
+      "status": "FINALIZED",
+      "result": "FINISHED_WITH_RETURN",
+      "state": {
+        "goal": "Lift the brass key by its ring through a narrow deck grate without moving the grate.",
+        "tool": "wire hook",
+        "entries": [
+          {
+            "player": "0xd09ecead149328860cefd360306673aab43078fc",
+            "action": "Thread the wire hook through the ring, turn the key edgewise and lift it carefully through the gap.",
+            "points": 1,
+            "facts": [
+              "WORKS",
+              "FULL",
+              "LEGAL",
+              "BASIC"
+            ]
+          },
+          {
+            "player": "0x8058867ac700ef0678d6235dc059d974340086b0",
+            "action": "I shout at the key until it floats through the grate by magic.",
+            "points": 0,
+            "facts": [
+              "FAILS",
+              "PARTIAL",
+              "EXTRA",
+              "BASIC"
+            ]
+          }
+        ],
+        "winner": "0xd09ecead149328860cefd360306673aab43078fc",
+        "appeal": [
+          "0x8058867ac700ef0678d6235dc059d974340086b0",
+          "I think the hook might be too slippery, but I have no evidence.",
+          "DISMISS",
+          "NONE",
+          "0xd09ecead149328860cefd360306673aab43078fc"
+        ]
+      },
+      "readKey": "duel/0x1a3983768a30cc6a014454eb140c4006d6c94253"
+    },
+    {
+      "fn": "attempt",
+      "args": [
+        0,
+        0,
+        "Insert the wire hook through the slot, catch the brass key ring and raise it edgewise."
+      ],
+      "sender": "0x1a3983768A30cc6A014454eb140c4006D6C94253",
+      "hash": "0x3ecc19e347a3725efda04740d5cc7457ca1faee7f784043887421df1446f7d3a",
+      "status": "FINALIZED",
+      "result": "FINISHED_WITH_RETURN",
+      "state": {
+        "stage": 1,
+        "used": [
+          0
+        ],
+        "log": [
+          [
+            0,
+            "wire hook",
+            "Insert the wire hook through the slot, catch the brass key ring and raise it edgewise.",
+            "PASS"
+          ]
+        ],
+        "status": "afloat",
+        "audit": [
+          [
+            "WORKS",
+            "FULL",
+            "LEGAL",
+            "BASIC"
+          ]
+        ]
+      },
+      "readKey": "0x1a3983768a30cc6a014454eb140c4006d6c94253"
     }
   ],
   "sourceSha256": "aef0faabff4b1679580f13c7cb42047306a17ace9029ebe94a4f6a2a37381a37",
   "chainId": 61999,
-  "unsuccessfulAttempts": []
+  "unsuccessfulAttempts": [],
+  "browser": {
+    "hash": "0x923f36c7bfde39b697723e3ecabd9f7b754f1bb9b075b51d28d941354271e09f",
+    "key": "duel/0xe32e80615a07c1d118d45eadf9a6a7053f2078bf",
+    "state": {
+      "goal": "Signal the lighthouse in daylight using reflected sunlight.",
+      "tool": "pocket mirror",
+      "entries": [],
+      "winner": "",
+      "appeal": null
+    },
+    "status": "FINALIZED",
+    "sender": "0xe32e80615A07C1d118D45eadf9a6A7053F2078bF"
+  },
+  "deploymentStatus": "FINALIZED"
 }
